@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+ 
+    --primary: 240 5.9% 10%; /* Sleek High Contrast Black */
+    --primary-foreground: 0 0% 98%;
+ 
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+ 
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+ 
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+ 
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+ 
+    --radius: 0.5rem;
+  }
+ 
+  .dark, [data-theme="dark"] {
+    --background: 240 10% 3.9%; /* Linear Noir Black #09090b */
+    --foreground: 0 0% 98%;
+ 
+    --card: 240 10% 4.9%; /* Rich dark card #0c0c0e */
+    --card-foreground: 0 0% 98%;
+ 
+    --popover: 240 10% 4.9%;
+    --popover-foreground: 0 0% 98%;
+ 
+    --primary: 0 0% 98%; /* Crisp White accent in Dark Mode */
+    --primary-foreground: 240 5.9% 10%;
+ 
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+ 
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+ 
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+ 
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
+ 
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/20;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.09) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+
+  .dark body,
+  [data-theme="dark"] body {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.25px, transparent 1.25px);
+  }
+
+  /* Universal smooth transitions for all interactive elements */
+  a, button, input, select, textarea, [role="button"], .transition-interactive {
+    @apply transition-all duration-300;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Hardware acceleration for elements that usually animate */
+  .transform, .scale-95, .scale-100, .hover\:scale-105 {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+}
+
+/* ── Smooth, Visible Ambient Background Pattern ── */
+.bg-ambient-pattern {
+  background-color: hsl(var(--background));
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.09) 1.25px, transparent 1.25px),
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(99, 102, 241, 0.05), transparent 75%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+.dark .bg-ambient-pattern,
+[data-theme="dark"] .bg-ambient-pattern,
+.dark.bg-ambient-pattern {
+  background-color: hsl(var(--background));
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.11) 1.25px, transparent 1.25px),
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(99, 102, 241, 0.07), transparent 75%);
+  background-size: 24px 24px, 100% 100%;
+}
+
+/* Custom Scrollbar to look modern */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
+
+/* Custom Sidebar Scrollbar */
+.sidebar-scrollbar::-webkit-scrollbar,
+.atlas-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scrollbar::-webkit-scrollbar-track,
+.atlas-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scrollbar::-webkit-scrollbar-thumb,
+.atlas-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full;
+}
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover,
+.atlas-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+}
+
+/* ── Multi-screen & Touch Responsive Utilities ── */
+.overflow-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@supports (padding: max(0px)) {
+  .safe-area-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 140s linear infinite;
+  will-change: transform;
+}
+
+/* ── Print styles: isolate and format the bill receipt for printing ── */
+@media print {
+  html, body, #root, main {
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+  
+  #bill-receipt, #bill-receipt * {
+    visibility: visible !important;
+  }
+
+  #bill-receipt {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    z-index: 99999 !important;
+  }
+
+  #bill-receipt .bg-primary {
+    background-color: #09090b !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #bill-receipt th, #bill-receipt td, #bill-receipt p, #bill-receipt span, #bill-receipt h2, #bill-receipt td p {
+    color: #000000 !important;
+  }
+
+  #bill-receipt .bg-primary *, #bill-receipt .bg-primary p, #bill-receipt .bg-primary h2 {
+    color: #ffffff !important;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+}
+
+
